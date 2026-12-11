@@ -5,14 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BMPI — test system, not a trading signal</title>
 <style>
-  :root { --bg:#f6f6f4; --card:#ffffff; --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; --up:#15803d; --down:#c62828; --flat:#9ca3af; --warn:#b45309; }
+  :root { --bg:#f6f6f4; --card:#ffffff; --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; --up:#15803d; --down:#c62828; --flat:#9ca3af; --warn:#b45309;
+          --vup:#c2410c; --vdown:#1d4ed8; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); }
   .wrap { max-width:1080px; margin:0 auto; padding:0 20px 40px; }
   .banner { background:#fff7ed; border-bottom:3px solid var(--warn); padding:22px 20px; text-align:center; }
   .banner h1 { margin:0; font-size:clamp(22px, 4.2vw, 40px); letter-spacing:.06em; color:var(--warn); font-weight:800; }
   .banner p { margin:6px 0 0; color:#7c5a2a; font-size:14px; }
-  .meta { color:var(--muted); font-size:13px; margin:16px 0 6px; text-align:center; }
+  .tabs { display:flex; justify-content:center; gap:8px; margin:18px 0 4px; }
+  .tab { border:1px solid var(--line); background:var(--card); color:var(--muted); font-weight:700; font-size:15px; letter-spacing:.04em;
+         padding:9px 22px; border-radius:999px; cursor:pointer; }
+  .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .meta { color:var(--muted); font-size:13px; margin:12px 0 6px; text-align:center; }
   .row { display:grid; grid-template-columns:130px repeat(3, 1fr); gap:12px; align-items:stretch; margin-top:12px; }
   .glabel { display:flex; align-items:center; font-weight:700; font-size:15px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 12px; text-align:center; }
@@ -21,7 +26,9 @@
   .word { font-weight:800; font-size:15px; letter-spacing:.08em; }
   .LONG .arrow, .LONG .word { color:var(--up); }
   .SHORT .arrow, .SHORT .word { color:var(--down); }
-  .FLAT .arrow, .FLAT .word, .NA .arrow, .NA .word { color:var(--flat); }
+  .RISING .arrow, .RISING .word { color:var(--vup); }
+  .FALLING .arrow, .FALLING .word { color:var(--vdown); }
+  .FLAT .arrow, .FLAT .word, .STABLE .arrow, .STABLE .word, .NA .arrow, .NA .word { color:var(--flat); }
   h2 { font-size:18px; margin:34px 0 10px; }
   .sub { color:var(--muted); font-size:13px; margin:-4px 0 10px; }
   table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
@@ -29,8 +36,10 @@
   th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; background:#fafafa; }
   td.num { font-variant-numeric:tabular-nums; text-align:right; }
   .s-LONG { color:var(--up); font-weight:700; } .s-SHORT { color:var(--down); font-weight:700; }
+  .s-RISING { color:var(--vup); font-weight:700; } .s-FALLING { color:var(--vdown); font-weight:700; } .s-STABLE { color:var(--flat); font-weight:700; }
   .st { font-weight:700; } .st-CONFIRMED { color:var(--up); } .st-NOT { color:var(--down); } .st-OPEN { color:var(--muted); }
   .tablewrap { overflow-x:auto; }
+  .hidden { display:none; }
   footer { color:var(--muted); font-size:12px; text-align:center; margin-top:28px; line-height:1.6; }
   @media (max-width:640px) { .row { grid-template-columns:1fr 1fr 1fr; } .glabel { grid-column:1 / -1; } }
 </style>
@@ -41,32 +50,55 @@
   <p>Research project. Nothing on this page is investment advice.</p>
 </div>
 <div class="wrap">
-  <div class="meta" id="meta"></div>
-  <div id="grid"></div>
-  <h2>Signal log</h2>
-  <div class="sub" id="logsub"></div>
-  <div class="tablewrap"><table id="summary"></table></div>
-  <div style="height:14px"></div>
-  <div class="tablewrap"><table id="log"></table></div>
-  <footer>A signal is confirmed when the price moved in the signal direction between entry and exit (LONG — price up, SHORT — price down).<br>
-  Entry and exit are daily closes on the day the direction changed. Open signals are measured to the latest close.</footer>
+  <div class="tabs">
+    <button class="tab" id="tab-dir" data-tab="dir">DIRECTION</button>
+    <button class="tab" id="tab-vol" data-tab="vol">VOLATILITY</button>
+  </div>
+
+  <section id="sec-dir">
+    <div class="meta" id="meta"></div>
+    <div id="grid"></div>
+    <h2>Signal log</h2>
+    <div class="sub" id="logsub"></div>
+    <div class="tablewrap"><table id="summary"></table></div>
+    <div style="height:14px"></div>
+    <div class="tablewrap"><table id="log"></table></div>
+    <footer>A signal is confirmed when the price moved in the signal direction between entry and exit (LONG — price up, SHORT — price down).<br>
+    Entry and exit are daily closes on the day the direction changed. Open signals are measured to the latest close.</footer>
+  </section>
+
+  <section id="sec-vol" class="hidden">
+    <div class="meta" id="vmeta"></div>
+    <div id="vgrid"></div>
+    <h2>Forecast log</h2>
+    <div class="sub" id="vlogsub"></div>
+    <div class="tablewrap"><table id="vsummary"></table></div>
+    <div style="height:14px"></div>
+    <div class="tablewrap"><table id="vlog"></table></div>
+    <footer id="vfoot"></footer>
+  </section>
 </div>
 <script>
-const DATA = {"banner": "TEST SYSTEM — NOT A TRADING SIGNAL", "updated_utc": "2026-12-11 09:23", "data_as_of": "2026-12-10", "forward_start": "2026-11-24", "groups": [{"name": "Crypto", "assets": ["BTC", "ETH", "SOL"]}, {"name": "Indices", "assets": ["S&P 500", "NASDAQ", "DOW JONES"]}, {"name": "Stocks", "assets": ["AAPL", "MSFT", "TSLA"]}, {"name": "Commodities", "assets": ["GOLD", "WTI OIL", "NATURAL GAS"]}, {"name": "FX", "assets": ["DXY", "EUR/USD", "USD/PLN"]}], "cards": {"BTC": {"label": "BTC", "state": "FLAT", "data_day": "2026-12-10"}, "ETH": {"label": "ETH", "state": "SHORT", "data_day": "2026-12-10"}, "SOL": {"label": "SOL", "state": "SHORT", "data_day": "2026-12-10"}, "S&P 500": {"label": "S&P 500", "state": "FLAT", "data_day": "2026-12-10"}, "NASDAQ": {"label": "NASDAQ", "state": "FLAT", "data_day": "2026-12-10"}, "DOW JONES": {"label": "DOW JONES", "state": "FLAT", "data_day": "2026-12-10"}, "AAPL": {"label": "AAPL", "state": "LONG", "data_day": "2026-12-10"}, "MSFT": {"label": "MSFT", "state": "FLAT", "data_day": "2026-12-10"}, "TSLA": {"label": "TSLA", "state": "LONG", "data_day": "2026-12-10"}, "GOLD": {"label": "GOLD", "state": "LONG", "data_day": "2026-12-10"}, "WTI OIL": {"label": "WTI OIL", "state": "FLAT", "data_day": "2026-12-10"}, "NATURAL GAS": {"label": "NATURAL GAS", "state": "LONG", "data_day": "2026-12-10"}, "DXY": {"label": "DXY", "state": "FLAT", "data_day": "2026-12-10"}, "EUR/USD": {"label": "EUR/USD", "state": "LONG", "data_day": "2026-12-09"}, "USD/PLN": {"label": "USD/PLN", "state": "FLAT", "data_day": "2026-12-09"}}, "log": [{"asset": "SOL", "date": "2026-12-09", "signal": "SHORT", "entry": 62.384117, "exit_date": "", "exit": 57.879162, "move_pct": 7.22, "status": "OPEN", "carried": false}, {"asset": "NATURAL GAS", "date": "2026-12-09", "signal": "LONG", "entry": 3.648, "exit_date": "", "exit": 3.974, "move_pct": 8.94, "status": "OPEN", "carried": false}, {"asset": "ETH", "date": "2026-12-09", "signal": "SHORT", "entry": 1509.607178, "exit_date": "", "exit": 1448.061646, "move_pct": 4.08, "status": "OPEN", "carried": false}, {"asset": "SOL", "date": "2026-12-04", "signal": "LONG", "entry": 57.582535, "exit_date": "2026-12-05", "exit": 56.543461, "move_pct": -1.8, "status": "NOT CONFIRMED", "carried": false}, {"asset": "EUR/USD", "date": "2026-11-25", "signal": "LONG", "entry": 1.097008, "exit_date": "", "exit": 1.089206, "move_pct": -0.71, "status": "OPEN", "carried": false}, {"asset": "USD/PLN", "date": "2026-11-24", "signal": "LONG", "entry": 4.06779, "exit_date": "2026-11-25", "exit": 4.07202, "move_pct": 0.1, "status": "CONFIRMED", "carried": true}, {"asset": "TSLA", "date": "2026-11-24", "signal": "LONG", "entry": 384.679993, "exit_date": "", "exit": 347.869995, "move_pct": -9.57, "status": "OPEN", "carried": true}, {"asset": "GOLD", "date": "2026-11-24", "signal": "LONG", "entry": 3561.899902, "exit_date": "", "exit": 3745.800049, "move_pct": 5.16, "status": "OPEN", "carried": true}, {"asset": "DXY", "date": "2026-11-24", "signal": "LONG", "entry": 103.809998, "exit_date": "2026-12-08", "exit": 104.739998, "move_pct": 0.9, "status": "CONFIRMED", "carried": true}, {"asset": "DOW JONES", "date": "2026-11-24", "signal": "LONG", "entry": 50018.699219, "exit_date": "2026-12-02", "exit": 51257.320312, "move_pct": 2.48, "status": "CONFIRMED", "carried": true}, {"asset": "AAPL", "date": "2026-11-24", "signal": "LONG", "entry": 354.070007, "exit_date": "", "exit": 341.429993, "move_pct": -3.57, "status": "OPEN", "carried": true}], "summary": [{"asset": "BTC", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "ETH", "signals": 1, "closed": 0, "confirmed": 0, "open": "SHORT"}, {"asset": "SOL", "signals": 2, "closed": 1, "confirmed": 0, "open": "SHORT"}, {"asset": "S&P 500", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "NASDAQ", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "DOW JONES", "signals": 1, "closed": 1, "confirmed": 1, "open": "—"}, {"asset": "AAPL", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "MSFT", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "TSLA", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "GOLD", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "WTI OIL", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "NATURAL GAS", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "DXY", "signals": 1, "closed": 1, "confirmed": 1, "open": "—"}, {"asset": "EUR/USD", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "USD/PLN", "signals": 1, "closed": 1, "confirmed": 1, "open": "—"}]};
-const ARROW = { LONG: '▲', SHORT: '▼', FLAT: '–', 'N/A': '·' };
-function render(D) {
-  document.getElementById('meta').textContent = `Data as of ${D.data_as_of} · updated ${D.updated_utc} UTC`;
+const DATA = {"banner": "TEST SYSTEM — NOT A TRADING SIGNAL", "updated_utc": "2026-12-11 10:38", "data_as_of": "2026-12-10", "forward_start": "2026-11-24", "groups": [{"name": "Crypto", "assets": ["BTC", "ETH", "SOL"]}, {"name": "Indices", "assets": ["S&P 500", "NASDAQ", "DOW JONES"]}, {"name": "Stocks", "assets": ["AAPL", "MSFT", "TSLA"]}, {"name": "Commodities", "assets": ["GOLD", "WTI OIL", "NATURAL GAS"]}, {"name": "FX", "assets": ["DXY", "EUR/USD", "USD/PLN"]}], "cards": {"BTC": {"label": "BTC", "state": "FLAT", "data_day": "2026-12-10"}, "ETH": {"label": "ETH", "state": "SHORT", "data_day": "2026-12-10"}, "SOL": {"label": "SOL", "state": "SHORT", "data_day": "2026-12-10"}, "S&P 500": {"label": "S&P 500", "state": "FLAT", "data_day": "2026-12-10"}, "NASDAQ": {"label": "NASDAQ", "state": "FLAT", "data_day": "2026-12-10"}, "DOW JONES": {"label": "DOW JONES", "state": "FLAT", "data_day": "2026-12-10"}, "AAPL": {"label": "AAPL", "state": "LONG", "data_day": "2026-12-10"}, "MSFT": {"label": "MSFT", "state": "FLAT", "data_day": "2026-12-10"}, "TSLA": {"label": "TSLA", "state": "LONG", "data_day": "2026-12-10"}, "GOLD": {"label": "GOLD", "state": "LONG", "data_day": "2026-12-10"}, "WTI OIL": {"label": "WTI OIL", "state": "FLAT", "data_day": "2026-12-10"}, "NATURAL GAS": {"label": "NATURAL GAS", "state": "LONG", "data_day": "2026-12-10"}, "DXY": {"label": "DXY", "state": "FLAT", "data_day": "2026-12-10"}, "EUR/USD": {"label": "EUR/USD", "state": "LONG", "data_day": "2026-12-09"}, "USD/PLN": {"label": "USD/PLN", "state": "FLAT", "data_day": "2026-12-09"}}, "log": [{"asset": "SOL", "date": "2026-12-09", "signal": "SHORT", "entry": 62.384117, "exit_date": "", "exit": 57.879162, "move_pct": 7.22, "status": "OPEN", "carried": false}, {"asset": "NATURAL GAS", "date": "2026-12-09", "signal": "LONG", "entry": 3.648, "exit_date": "", "exit": 3.974, "move_pct": 8.94, "status": "OPEN", "carried": false}, {"asset": "ETH", "date": "2026-12-09", "signal": "SHORT", "entry": 1509.607178, "exit_date": "", "exit": 1448.061646, "move_pct": 4.08, "status": "OPEN", "carried": false}, {"asset": "SOL", "date": "2026-12-04", "signal": "LONG", "entry": 57.582535, "exit_date": "2026-12-05", "exit": 56.543461, "move_pct": -1.8, "status": "NOT CONFIRMED", "carried": false}, {"asset": "EUR/USD", "date": "2026-11-25", "signal": "LONG", "entry": 1.097008, "exit_date": "", "exit": 1.089206, "move_pct": -0.71, "status": "OPEN", "carried": false}, {"asset": "USD/PLN", "date": "2026-11-24", "signal": "LONG", "entry": 4.06779, "exit_date": "2026-11-25", "exit": 4.07202, "move_pct": 0.1, "status": "CONFIRMED", "carried": true}, {"asset": "TSLA", "date": "2026-11-24", "signal": "LONG", "entry": 384.679993, "exit_date": "", "exit": 347.869995, "move_pct": -9.57, "status": "OPEN", "carried": true}, {"asset": "GOLD", "date": "2026-11-24", "signal": "LONG", "entry": 3561.899902, "exit_date": "", "exit": 3745.800049, "move_pct": 5.16, "status": "OPEN", "carried": true}, {"asset": "DXY", "date": "2026-11-24", "signal": "LONG", "entry": 103.809998, "exit_date": "2026-12-08", "exit": 104.739998, "move_pct": 0.9, "status": "CONFIRMED", "carried": true}, {"asset": "DOW JONES", "date": "2026-11-24", "signal": "LONG", "entry": 50018.699219, "exit_date": "2026-12-02", "exit": 51257.320312, "move_pct": 2.48, "status": "CONFIRMED", "carried": true}, {"asset": "AAPL", "date": "2026-11-24", "signal": "LONG", "entry": 354.070007, "exit_date": "", "exit": 341.429993, "move_pct": -3.57, "status": "OPEN", "carried": true}], "summary": [{"asset": "BTC", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "ETH", "signals": 1, "closed": 0, "confirmed": 0, "open": "SHORT"}, {"asset": "SOL", "signals": 2, "closed": 1, "confirmed": 0, "open": "SHORT"}, {"asset": "S&P 500", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "NASDAQ", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "DOW JONES", "signals": 1, "closed": 1, "confirmed": 1, "open": "—"}, {"asset": "AAPL", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "MSFT", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "TSLA", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "GOLD", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "WTI OIL", "signals": 0, "closed": 0, "confirmed": 0, "open": "—"}, {"asset": "NATURAL GAS", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "DXY", "signals": 1, "closed": 1, "confirmed": 1, "open": "—"}, {"asset": "EUR/USD", "signals": 1, "closed": 0, "confirmed": 0, "open": "LONG"}, {"asset": "USD/PLN", "signals": 1, "closed": 1, "confirmed": 1, "open": "—"}], "vol": {"cards": {"BTC": {"label": "BTC", "state": "RISING", "data_day": "2026-12-10"}, "ETH": {"label": "ETH", "state": "RISING", "data_day": "2026-12-10"}, "SOL": {"label": "SOL", "state": "RISING", "data_day": "2026-12-10"}, "S&P 500": {"label": "S&P 500", "state": "FALLING", "data_day": "2026-12-10"}, "NASDAQ": {"label": "NASDAQ", "state": "FALLING", "data_day": "2026-12-10"}, "DOW JONES": {"label": "DOW JONES", "state": "FALLING", "data_day": "2026-12-10"}, "AAPL": {"label": "AAPL", "state": "FALLING", "data_day": "2026-12-10"}, "MSFT": {"label": "MSFT", "state": "FALLING", "data_day": "2026-12-10"}, "TSLA": {"label": "TSLA", "state": "STABLE", "data_day": "2026-12-10"}, "GOLD": {"label": "GOLD", "state": "STABLE", "data_day": "2026-12-10"}, "WTI OIL": {"label": "WTI OIL", "state": "RISING", "data_day": "2026-12-10"}, "NATURAL GAS": {"label": "NATURAL GAS", "state": "FALLING", "data_day": "2026-12-10"}, "DXY": {"label": "DXY", "state": "FALLING", "data_day": "2026-12-10"}, "EUR/USD": {"label": "EUR/USD", "state": "STABLE", "data_day": "2026-12-09"}, "USD/PLN": {"label": "USD/PLN", "state": "N/A", "data_day": "2026-12-10"}}, "summary": [{"asset": "BTC", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "RISING"}, {"asset": "ETH", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "RISING"}, {"asset": "SOL", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "RISING"}, {"asset": "S&P 500", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "FALLING"}, {"asset": "NASDAQ", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "FALLING"}, {"asset": "DOW JONES", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "FALLING"}, {"asset": "AAPL", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "FALLING"}, {"asset": "MSFT", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "FALLING"}, {"asset": "TSLA", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "STABLE"}, {"asset": "GOLD", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "STABLE"}, {"asset": "WTI OIL", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "RISING"}, {"asset": "NATURAL GAS", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "FALLING"}, {"asset": "DXY", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "FALLING"}, {"asset": "EUR/USD", "forecasts": 1, "checked": 0, "confirmed": 0, "latest": "STABLE"}, {"asset": "USD/PLN", "forecasts": 0, "checked": 0, "confirmed": 0, "latest": "N/A"}], "log": [{"date": "2026-12-10", "asset": "WTI OIL", "state": "RISING", "today": 26.3, "forecast": 40.8, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "TSLA", "state": "STABLE", "today": 52.8, "forecast": 52.8, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "SOL", "state": "RISING", "today": 70.1, "forecast": 91.4, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "S&P 500", "state": "FALLING", "today": 30.3, "forecast": 22.7, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "NATURAL GAS", "state": "FALLING", "today": 106.5, "forecast": 74.6, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "NASDAQ", "state": "FALLING", "today": 37.8, "forecast": 30.2, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "MSFT", "state": "FALLING", "today": 53.9, "forecast": 35.7, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "GOLD", "state": "STABLE", "today": 35.4, "forecast": 33.1, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "ETH", "state": "RISING", "today": 63.0, "forecast": 87.3, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "DXY", "state": "FALLING", "today": 10.8, "forecast": 6.5, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "DOW JONES", "state": "FALLING", "today": 24.6, "forecast": 18.0, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "BTC", "state": "RISING", "today": 68.5, "forecast": 97.8, "actual": null, "status": "PENDING"}, {"date": "2026-12-10", "asset": "AAPL", "state": "FALLING", "today": 34.9, "forecast": 28.8, "actual": null, "status": "PENDING"}, {"date": "2026-12-09", "asset": "EUR/USD", "state": "STABLE", "today": 11.8, "forecast": 12.6, "actual": null, "status": "PENDING"}], "data_as_of": "2026-12-10", "band_pct": 10}};
+const ARROW = { LONG: '▲', SHORT: '▼', FLAT: '–', RISING: '▲', FALLING: '▼', STABLE: '–', 'N/A': '·' };
+function grid(D, cards) {
   let g = '';
   for (const grp of D.groups) {
     g += `<div class="row"><div class="glabel">${grp.name}</div>`;
     for (const a of grp.assets) {
-      const c = D.cards[a] || { state: 'N/A' };
+      const c = cards[a] || { state: 'N/A' };
       const cls = c.state === 'N/A' ? 'NA' : c.state;
       g += `<div class="card ${cls}"><div class="name">${a}</div><div class="arrow">${ARROW[c.state] || '·'}</div><div class="word">${c.state}</div></div>`;
     }
     g += '</div>';
   }
-  document.getElementById('grid').innerHTML = g;
+  return g;
+}
+function stCls(s) { return s === 'CONFIRMED' ? 'st-CONFIRMED' : (s === 'NOT CONFIRMED' ? 'st-NOT' : 'st-OPEN'); }
+function mark(s) { return s === 'CONFIRMED' ? '✓ ' : (s === 'NOT CONFIRMED' ? '✗ ' : ''); }
+function renderDir(D) {
+  document.getElementById('meta').textContent = `Data as of ${D.data_as_of} · updated ${D.updated_utc} UTC`;
+  document.getElementById('grid').innerHTML = grid(D, D.cards);
   document.getElementById('logsub').textContent = `Forward test since ${D.forward_start}. Every change of direction is logged.`;
   let s = '<thead><tr><th>Asset</th><th>Signals</th><th>Closed</th><th>Confirmed</th><th>Hit rate</th><th>Open now</th></tr></thead><tbody>';
   for (const r of D.summary) {
@@ -77,13 +109,45 @@ function render(D) {
   let t = '<thead><tr><th>Date</th><th>Asset</th><th>Signal</th><th>Entry</th><th>Exit date</th><th>Exit / last</th><th>Move</th><th>Status</th></tr></thead><tbody>';
   if (!D.log.length) t += '<tr><td colspan="8">No signals yet.</td></tr>';
   for (const e of D.log) {
-    const stc = e.status === 'CONFIRMED' ? 'st-CONFIRMED' : (e.status === 'OPEN' ? 'st-OPEN' : 'st-NOT');
-    const mark = e.status === 'CONFIRMED' ? '✓ ' : (e.status === 'NOT CONFIRMED' ? '✗ ' : '');
     t += `<tr><td>${e.date}${e.carried ? ' *' : ''}</td><td><b>${e.asset}</b></td><td class="s-${e.signal}">${e.signal}</td><td class="num">${e.entry}</td>` +
-         `<td>${e.exit_date || '—'}</td><td class="num">${e.exit}</td><td class="num">${e.move_pct > 0 ? '+' : ''}${e.move_pct}%</td><td class="st ${stc}">${mark}${e.status}</td></tr>`;
+         `<td>${e.exit_date || '—'}</td><td class="num">${e.exit}</td><td class="num">${e.move_pct > 0 ? '+' : ''}${e.move_pct}%</td><td class="st ${stCls(e.status)}">${mark(e.status)}${e.status}</td></tr>`;
   }
   document.getElementById('log').innerHTML = t + '</tbody>';
   if (D.log.some(e => e.carried)) document.getElementById('logsub').textContent += ' * — position already open when the forward test started.';
+}
+function renderVol(D) {
+  const V = D.vol || { cards: {}, summary: [], log: [], data_as_of: '', band_pct: 10 };
+  document.getElementById('vmeta').textContent = `Data as of ${V.data_as_of || '—'} · updated ${D.updated_utc} UTC`;
+  document.getElementById('vgrid').innerHTML = grid(D, V.cards);
+  document.getElementById('vlogsub').textContent = `Forward test since ${D.forward_start}. Every daily forecast is checked against the next day.`;
+  let s = '<thead><tr><th>Asset</th><th>Forecasts</th><th>Checked</th><th>Confirmed</th><th>Hit rate</th><th>Now</th></tr></thead><tbody>';
+  for (const r of V.summary) {
+    const hr = r.checked ? Math.round(100 * r.confirmed / r.checked) + '%' : '—';
+    s += `<tr><td><b>${r.asset}</b></td><td class="num">${r.forecasts}</td><td class="num">${r.checked}</td><td class="num">${r.confirmed}</td><td class="num">${hr}</td><td class="s-${r.latest}">${r.latest}</td></tr>`;
+  }
+  document.getElementById('vsummary').innerHTML = s + '</tbody>';
+  let t = '<thead><tr><th>Date</th><th>Asset</th><th>Forecast</th><th>Today</th><th>Next day: forecast</th><th>Next day: actual</th><th>Status</th></tr></thead><tbody>';
+  if (!V.log.length) t += '<tr><td colspan="7">No forecasts yet.</td></tr>';
+  for (const e of V.log) {
+    t += `<tr><td>${e.date}</td><td><b>${e.asset}</b></td><td class="s-${e.state}">${e.state}</td><td class="num">${e.today}%</td><td class="num">${e.forecast}%</td>` +
+         `<td class="num">${e.actual === null ? '—' : e.actual + '%'}</td><td class="st ${stCls(e.status)}">${mark(e.status)}${e.status}</td></tr>`;
+  }
+  document.getElementById('vlog').innerHTML = t + '</tbody>';
+  document.getElementById('vfoot').innerHTML = `Volatility is annualized, in %. The arrow compares the forecast for the next day with today's volatility ` +
+    `(within ±${V.band_pct}% — STABLE).<br>A forecast is confirmed when it was closer to the next day's actual volatility than simply assuming that tomorrow equals today.`;
+}
+function show(tab) {
+  for (const k of ['dir', 'vol']) {
+    document.getElementById('sec-' + k).classList.toggle('hidden', k !== tab);
+    document.getElementById('tab-' + k).classList.toggle('active', k === tab);
+  }
+}
+function render(D) {
+  renderDir(D); renderVol(D);
+  show(location.hash === '#volatility' ? 'vol' : 'dir');
+  for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => {
+    show(b.dataset.tab); history.replaceState(null, '', b.dataset.tab === 'vol' ? '#volatility' : '#direction');
+  });
 }
 if (DATA) render(DATA); else fetch('signals.json').then(r => r.json()).then(render);
 </script>
