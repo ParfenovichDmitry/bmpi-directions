@@ -1,6 +1,6 @@
 {
  "banner": "TEST SYSTEM — NOT A TRADING SIGNAL",
- "updated_utc": "2026-12-16 06:47",
+ "updated_utc": "2026-12-16 07:39",
  "data_as_of": "2026-12-15",
  "forward_start": "2026-11-24",
  "groups": [
@@ -438,10 +438,10 @@
     "confirmed": 2,
     "latest": "RISING",
     "index": "DVOL",
-    "index_checked": 0,
-    "index_confirmed": 0,
-    "hist_formula": null,
-    "hist_index": null
+    "index_checked": 5,
+    "index_confirmed": 3,
+    "hist_formula": 58,
+    "hist_index": 58
    },
    {
     "asset": "ETH",
@@ -450,10 +450,10 @@
     "confirmed": 2,
     "latest": "RISING",
     "index": "DVOL",
-    "index_checked": 0,
-    "index_confirmed": 0,
-    "hist_formula": null,
-    "hist_index": null
+    "index_checked": 5,
+    "index_confirmed": 3,
+    "hist_formula": 57,
+    "hist_index": 56
    },
    {
     "asset": "SOL",
@@ -464,7 +464,7 @@
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
-    "hist_formula": null,
+    "hist_formula": 53,
     "hist_index": null
    },
    {
@@ -474,10 +474,10 @@
     "confirmed": 2,
     "latest": "RISING",
     "index": "VIX",
-    "index_checked": 0,
-    "index_confirmed": 0,
-    "hist_formula": null,
-    "hist_index": null
+    "index_checked": 3,
+    "index_confirmed": 2,
+    "hist_formula": 60,
+    "hist_index": 56
    },
    {
     "asset": "NASDAQ",
@@ -486,10 +486,10 @@
     "confirmed": 2,
     "latest": "RISING",
     "index": "VXN",
-    "index_checked": 0,
-    "index_confirmed": 0,
-    "hist_formula": null,
-    "hist_index": null
+    "index_checked": 3,
+    "index_confirmed": 2,
+    "hist_formula": 60,
+    "hist_index": 57
    },
    {
     "asset": "DOW JONES",
@@ -498,10 +498,10 @@
     "confirmed": 2,
     "latest": "STABLE",
     "index": "VXD",
-    "index_checked": 0,
-    "index_confirmed": 0,
-    "hist_formula": null,
-    "hist_index": null
+    "index_checked": 3,
+    "index_confirmed": 2,
+    "hist_formula": 58,
+    "hist_index": 56
    },
    {
     "asset": "AAPL",
@@ -510,10 +510,10 @@
     "confirmed": 2,
     "latest": "RISING",
     "index": "VXAPL",
-    "index_checked": 0,
-    "index_confirmed": 0,
-    "hist_formula": null,
-    "hist_index": null
+    "index_checked": 3,
+    "index_confirmed": 2,
+    "hist_formula": 54,
+    "hist_index": 56
    },
    {
     "asset": "MSFT",
@@ -524,7 +524,7 @@
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
-    "hist_formula": null,
+    "hist_formula": 57,
     "hist_index": null
    },
    {
@@ -536,7 +536,7 @@
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
-    "hist_formula": null,
+    "hist_formula": 56,
     "hist_index": null
    },
    {
@@ -546,10 +546,10 @@
     "confirmed": 2,
     "latest": "RISING",
     "index": "GVZ",
-    "index_checked": 0,
-    "index_confirmed": 0,
-    "hist_formula": null,
-    "hist_index": null
+    "index_checked": 3,
+    "index_confirmed": 2,
+    "hist_formula": 57,
+    "hist_index": 57
    },
    {
     "asset": "WTI OIL",
@@ -558,10 +558,10 @@
     "confirmed": 3,
     "latest": "RISING",
     "index": "OVX",
-    "index_checked": 0,
-    "index_confirmed": 0,
-    "hist_formula": null,
-    "hist_index": null
+    "index_checked": 3,
+    "index_confirmed": 3,
+    "hist_formula": 57,
+    "hist_index": 56
    },
    {
     "asset": "NATURAL GAS",
@@ -572,7 +572,7 @@
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
-    "hist_formula": null,
+    "hist_formula": 57,
     "hist_index": null
    },
    {
@@ -584,7 +584,7 @@
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
-    "hist_formula": null,
+    "hist_formula": 57,
     "hist_index": null
    },
    {
@@ -596,7 +596,7 @@
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
-    "hist_formula": null,
+    "hist_formula": 57,
     "hist_index": null
    },
    {
@@ -608,7 +608,7 @@
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
-    "hist_formula": null,
+    "hist_formula": 67,
     "hist_index": null
    }
   ],
@@ -717,9 +717,9 @@
     "forecast": 73.0,
     "actual": null,
     "status": "PENDING",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 71.7,
+    "index_status": "PENDING"
    },
    {
     "date": "2026-12-15",
@@ -753,9 +753,9 @@
     "forecast": 86.7,
     "actual": null,
     "status": "PENDING",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 67.0,
+    "index_status": "PENDING"
    },
    {
     "date": "2026-12-15",
@@ -777,9 +777,9 @@
     "forecast": 33.6,
     "actual": 27.4,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "OVX",
+    "index_forecast": 38.1,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-14",
@@ -813,9 +813,9 @@
     "forecast": 20.0,
     "actual": 14.0,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VIX",
+    "index_forecast": 19.0,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-14",
@@ -837,9 +837,9 @@
     "forecast": 28.9,
     "actual": 18.7,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VXN",
+    "index_forecast": 29.0,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-14",
@@ -861,9 +861,9 @@
     "forecast": 27.7,
     "actual": 23.6,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "GVZ",
+    "index_forecast": 26.8,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-14",
@@ -885,9 +885,9 @@
     "forecast": 80.5,
     "actual": 57.9,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 69.2,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-14",
@@ -909,9 +909,9 @@
     "forecast": 15.9,
     "actual": 15.5,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VXD",
+    "index_forecast": 15.0,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-14",
@@ -921,9 +921,9 @@
     "forecast": 73.6,
     "actual": 76.7,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 61.8,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-14",
@@ -933,9 +933,9 @@
     "forecast": 26.1,
     "actual": 14.2,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VXAPL",
+    "index_forecast": 24.2,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-13",
@@ -981,9 +981,9 @@
     "forecast": 71.2,
     "actual": 69.4,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 67.2,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-13",
@@ -1005,9 +1005,9 @@
     "forecast": 70.6,
     "actual": 52.2,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 59.8,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-12",
@@ -1029,9 +1029,9 @@
     "forecast": 52.8,
     "actual": 38.8,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 71.0,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-12",
@@ -1041,9 +1041,9 @@
     "forecast": 54.8,
     "actual": 37.3,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 62.2,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-11",
@@ -1053,9 +1053,9 @@
     "forecast": 44.1,
     "actual": 7.9,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "OVX",
+    "index_forecast": 37.9,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-11",
@@ -1089,9 +1089,9 @@
     "forecast": 19.6,
     "actual": 18.5,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VIX",
+    "index_forecast": 17.6,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-11",
@@ -1113,9 +1113,9 @@
     "forecast": 27.4,
     "actual": 25.9,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VXN",
+    "index_forecast": 28.1,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-11",
@@ -1137,9 +1137,9 @@
     "forecast": 29.0,
     "actual": 20.7,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "GVZ",
+    "index_forecast": 25.8,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-11",
@@ -1161,9 +1161,9 @@
     "forecast": 55.6,
     "actual": 24.9,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 71.5,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-11",
@@ -1185,9 +1185,9 @@
     "forecast": 16.6,
     "actual": 10.6,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VXD",
+    "index_forecast": 14.2,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-11",
@@ -1197,9 +1197,9 @@
     "forecast": 50.0,
     "actual": 30.8,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 63.2,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-11",
@@ -1209,9 +1209,9 @@
     "forecast": 22.7,
     "actual": 23.2,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VXAPL",
+    "index_forecast": 22.9,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-10",
@@ -1221,9 +1221,9 @@
     "forecast": 40.8,
     "actual": 61.2,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "OVX",
+    "index_forecast": 34.3,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-10",
@@ -1257,9 +1257,9 @@
     "forecast": 22.7,
     "actual": 14.8,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VIX",
+    "index_forecast": 20.8,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-10",
@@ -1281,9 +1281,9 @@
     "forecast": 30.2,
     "actual": 18.7,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VXN",
+    "index_forecast": 32.2,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-10",
@@ -1305,9 +1305,9 @@
     "forecast": 33.1,
     "actual": 30.2,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "GVZ",
+    "index_forecast": 27.1,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-10",
@@ -1329,9 +1329,9 @@
     "forecast": 87.3,
     "actual": 69.0,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 71.2,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-10",
@@ -1353,9 +1353,9 @@
     "forecast": 18.0,
     "actual": 13.5,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VXD",
+    "index_forecast": 16.0,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-10",
@@ -1365,9 +1365,9 @@
     "forecast": 97.8,
     "actual": 71.6,
     "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "DVOL",
+    "index_forecast": 66.7,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-10",
@@ -1377,9 +1377,9 @@
     "forecast": 28.8,
     "actual": 11.9,
     "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "index": "VXAPL",
+    "index_forecast": 23.9,
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-09",
