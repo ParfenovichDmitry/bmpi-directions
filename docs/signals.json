@@ -1,6 +1,6 @@
 {
  "banner": "TEST SYSTEM — NOT A TRADING SIGNAL",
- "updated_utc": "2026-12-19 01:09",
+ "updated_utc": "2026-12-20 01:08",
  "data_as_of": "2026-12-18",
  "forward_start": "2026-11-24",
  "groups": [
@@ -49,17 +49,17 @@
   "BTC": {
    "label": "BTC",
    "state": "FLAT",
-   "data_day": "2026-12-17"
+   "data_day": "2026-12-18"
   },
   "ETH": {
    "label": "ETH",
-   "state": "SHORT",
-   "data_day": "2026-12-17"
+   "state": "FLAT",
+   "data_day": "2026-12-18"
   },
   "SOL": {
    "label": "SOL",
    "state": "LONG",
-   "data_day": "2026-12-17"
+   "data_day": "2026-12-18"
   },
   "S&P 500": {
    "label": "S&P 500",
@@ -151,8 +151,8 @@
    "signal": "LONG",
    "entry": 54.86845,
    "exit_date": "",
-   "exit": 55.987694,
-   "move_pct": 2.04,
+   "exit": 57.693623,
+   "move_pct": 5.15,
    "status": "OPEN",
    "carried": false
   },
@@ -183,10 +183,10 @@
    "date": "2026-12-09",
    "signal": "SHORT",
    "entry": 1509.607178,
-   "exit_date": "",
-   "exit": 1435.238892,
-   "move_pct": 4.93,
-   "status": "OPEN",
+   "exit_date": "2026-12-18",
+   "exit": 1514.793091,
+   "move_pct": -0.34,
+   "status": "NOT CONFIRMED",
    "carried": false
   },
   {
@@ -289,9 +289,9 @@
   {
    "asset": "ETH",
    "signals": 1,
-   "closed": 0,
+   "closed": 1,
    "confirmed": 0,
-   "open": "SHORT"
+   "open": "—"
   },
   {
    "asset": "SOL",
@@ -389,18 +389,18 @@
   "cards": {
    "BTC": {
     "label": "BTC",
-    "state": "FALLING",
-    "data_day": "2026-12-18"
+    "state": "RISING",
+    "data_day": "2026-12-19"
    },
    "ETH": {
     "label": "ETH",
-    "state": "FALLING",
-    "data_day": "2026-12-18"
+    "state": "RISING",
+    "data_day": "2026-12-19"
    },
    "SOL": {
     "label": "SOL",
-    "state": "FALLING",
-    "data_day": "2026-12-18"
+    "state": "STABLE",
+    "data_day": "2026-12-19"
    },
    "S&P 500": {
     "label": "S&P 500",
@@ -466,34 +466,34 @@
   "summary": [
    {
     "asset": "BTC",
-    "forecasts": 9,
-    "checked": 8,
-    "confirmed": 2,
-    "latest": "FALLING",
+    "forecasts": 10,
+    "checked": 9,
+    "confirmed": 3,
+    "latest": "RISING",
     "index": "DVOL",
-    "index_checked": 8,
-    "index_confirmed": 5,
+    "index_checked": 9,
+    "index_confirmed": 6,
     "hist_formula": 58,
     "hist_index": 58
    },
    {
     "asset": "ETH",
-    "forecasts": 9,
-    "checked": 8,
-    "confirmed": 4,
-    "latest": "FALLING",
+    "forecasts": 10,
+    "checked": 9,
+    "confirmed": 5,
+    "latest": "RISING",
     "index": "DVOL",
-    "index_checked": 8,
-    "index_confirmed": 5,
+    "index_checked": 9,
+    "index_confirmed": 6,
     "hist_formula": 57,
     "hist_index": 56
    },
    {
     "asset": "SOL",
-    "forecasts": 9,
-    "checked": 8,
-    "confirmed": 3,
-    "latest": "FALLING",
+    "forecasts": 10,
+    "checked": 9,
+    "confirmed": 4,
+    "latest": "STABLE",
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
@@ -647,6 +647,42 @@
   ],
   "log": [
    {
+    "date": "2026-12-19",
+    "asset": "SOL",
+    "state": "STABLE",
+    "today": 62.8,
+    "forecast": 67.9,
+    "actual": null,
+    "status": "PENDING",
+    "index": null,
+    "index_forecast": null,
+    "index_status": null
+   },
+   {
+    "date": "2026-12-19",
+    "asset": "ETH",
+    "state": "RISING",
+    "today": 51.2,
+    "forecast": 67.7,
+    "actual": null,
+    "status": "PENDING",
+    "index": "DVOL",
+    "index_forecast": 68.6,
+    "index_status": "PENDING"
+   },
+   {
+    "date": "2026-12-19",
+    "asset": "BTC",
+    "state": "RISING",
+    "today": 45.0,
+    "forecast": 59.7,
+    "actual": null,
+    "status": "PENDING",
+    "index": "DVOL",
+    "index_forecast": 60.6,
+    "index_status": "PENDING"
+   },
+   {
     "date": "2026-12-18",
     "asset": "WTI OIL",
     "state": "RISING",
@@ -676,8 +712,8 @@
     "state": "FALLING",
     "today": 72.7,
     "forecast": 55.3,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 62.8,
+    "status": "CONFIRMED",
     "index": null,
     "index_forecast": null,
     "index_status": null
@@ -748,11 +784,11 @@
     "state": "FALLING",
     "today": 92.0,
     "forecast": 59.9,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 51.2,
+    "status": "CONFIRMED",
     "index": "DVOL",
     "index_forecast": 66.7,
-    "index_status": "PENDING"
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-18",
@@ -784,11 +820,11 @@
     "state": "FALLING",
     "today": 61.8,
     "forecast": 45.1,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 45.0,
+    "status": "CONFIRMED",
     "index": "DVOL",
     "index_forecast": 59.3,
-    "index_status": "PENDING"
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-18",
@@ -1919,7 +1955,7 @@
     "index_status": null
    }
   ],
-  "data_as_of": "2026-12-18",
+  "data_as_of": "2026-12-19",
   "band_pct": 10
  }
 }
