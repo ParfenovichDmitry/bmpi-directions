@@ -1,7 +1,7 @@
 {
  "banner": "TEST SYSTEM — NOT A TRADING SIGNAL",
- "updated_utc": "2026-12-26 01:06",
- "data_as_of": "2026-12-24",
+ "updated_utc": "2026-12-27 01:08",
+ "data_as_of": "2026-12-25",
  "forward_start": "2026-11-24",
  "groups": [
   {
@@ -49,17 +49,17 @@
   "BTC": {
    "label": "BTC",
    "state": "FLAT",
-   "data_day": "2026-12-24"
+   "data_day": "2026-12-25"
   },
   "ETH": {
    "label": "ETH",
    "state": "FLAT",
-   "data_day": "2026-12-24"
+   "data_day": "2026-12-25"
   },
   "SOL": {
    "label": "SOL",
    "state": "LONG",
-   "data_day": "2026-12-24"
+   "data_day": "2026-12-25"
   },
   "S&P 500": {
    "label": "S&P 500",
@@ -173,8 +173,8 @@
    "signal": "LONG",
    "entry": 54.86845,
    "exit_date": "",
-   "exit": 61.257629,
-   "move_pct": 11.64,
+   "exit": 61.361271,
+   "move_pct": 11.83,
    "status": "OPEN",
    "carried": false
   },
@@ -411,18 +411,18 @@
   "cards": {
    "BTC": {
     "label": "BTC",
-    "state": "STABLE",
-    "data_day": "2026-12-25"
+    "state": "RISING",
+    "data_day": "2026-12-26"
    },
    "ETH": {
     "label": "ETH",
-    "state": "STABLE",
-    "data_day": "2026-12-25"
+    "state": "RISING",
+    "data_day": "2026-12-26"
    },
    "SOL": {
     "label": "SOL",
     "state": "RISING",
-    "data_day": "2026-12-25"
+    "data_day": "2026-12-26"
    },
    "S&P 500": {
     "label": "S&P 500",
@@ -488,33 +488,33 @@
   "summary": [
    {
     "asset": "BTC",
-    "forecasts": 16,
-    "checked": 15,
-    "confirmed": 6,
-    "latest": "STABLE",
+    "forecasts": 17,
+    "checked": 16,
+    "confirmed": 7,
+    "latest": "RISING",
     "index": "DVOL",
-    "index_checked": 15,
+    "index_checked": 16,
     "index_confirmed": 10,
     "hist_formula": 58,
     "hist_index": 58
    },
    {
     "asset": "ETH",
-    "forecasts": 16,
-    "checked": 15,
+    "forecasts": 17,
+    "checked": 16,
     "confirmed": 7,
-    "latest": "STABLE",
+    "latest": "RISING",
     "index": "DVOL",
-    "index_checked": 15,
+    "index_checked": 16,
     "index_confirmed": 10,
     "hist_formula": 57,
     "hist_index": 56
    },
    {
     "asset": "SOL",
-    "forecasts": 16,
-    "checked": 15,
-    "confirmed": 6,
+    "forecasts": 17,
+    "checked": 16,
+    "confirmed": 7,
     "latest": "RISING",
     "index": null,
     "index_checked": 0,
@@ -669,13 +669,49 @@
   ],
   "log": [
    {
+    "date": "2026-12-26",
+    "asset": "SOL",
+    "state": "RISING",
+    "today": 40.4,
+    "forecast": 56.4,
+    "actual": null,
+    "status": "PENDING",
+    "index": null,
+    "index_forecast": null,
+    "index_status": null
+   },
+   {
+    "date": "2026-12-26",
+    "asset": "ETH",
+    "state": "RISING",
+    "today": 36.6,
+    "forecast": 56.5,
+    "actual": null,
+    "status": "PENDING",
+    "index": "DVOL",
+    "index_forecast": 61.9,
+    "index_status": "PENDING"
+   },
+   {
+    "date": "2026-12-26",
+    "asset": "BTC",
+    "state": "RISING",
+    "today": 42.0,
+    "forecast": 55.5,
+    "actual": null,
+    "status": "PENDING",
+    "index": "DVOL",
+    "index_forecast": 55.1,
+    "index_status": "PENDING"
+   },
+   {
     "date": "2026-12-25",
     "asset": "SOL",
     "state": "RISING",
     "today": 33.4,
     "forecast": 40.1,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 40.4,
+    "status": "CONFIRMED",
     "index": null,
     "index_forecast": null,
     "index_status": null
@@ -686,11 +722,11 @@
     "state": "STABLE",
     "today": 44.6,
     "forecast": 44.9,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 36.6,
+    "status": "NOT CONFIRMED",
     "index": "DVOL",
     "index_forecast": 62.6,
-    "index_status": "PENDING"
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-25",
@@ -698,11 +734,11 @@
     "state": "STABLE",
     "today": 33.2,
     "forecast": 34.5,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 42.0,
+    "status": "CONFIRMED",
     "index": "DVOL",
     "index_forecast": 53.2,
-    "index_status": "PENDING"
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-24",
@@ -2335,45 +2371,9 @@
     "index": "DVOL",
     "index_forecast": 59.8,
     "index_status": "CONFIRMED"
-   },
-   {
-    "date": "2026-12-12",
-    "asset": "SOL",
-    "state": "RISING",
-    "today": 30.1,
-    "forecast": 52.0,
-    "actual": 33.7,
-    "status": "NOT CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
-   },
-   {
-    "date": "2026-12-12",
-    "asset": "ETH",
-    "state": "RISING",
-    "today": 24.9,
-    "forecast": 52.8,
-    "actual": 38.8,
-    "status": "NOT CONFIRMED",
-    "index": "DVOL",
-    "index_forecast": 71.0,
-    "index_status": "NOT CONFIRMED"
-   },
-   {
-    "date": "2026-12-12",
-    "asset": "BTC",
-    "state": "RISING",
-    "today": 30.8,
-    "forecast": 54.8,
-    "actual": 37.3,
-    "status": "NOT CONFIRMED",
-    "index": "DVOL",
-    "index_forecast": 62.2,
-    "index_status": "NOT CONFIRMED"
    }
   ],
-  "data_as_of": "2026-12-25",
+  "data_as_of": "2026-12-26",
   "band_pct": 10
  }
 }
