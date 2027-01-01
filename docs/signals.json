@@ -1,7 +1,7 @@
 {
  "banner": "TEST SYSTEM — NOT A TRADING SIGNAL",
- "updated_utc": "2026-12-31 01:07",
- "data_as_of": "2026-12-30",
+ "updated_utc": "2027-01-01 01:06",
+ "data_as_of": "2026-12-31",
  "forward_start": "2026-11-24",
  "groups": [
   {
@@ -49,47 +49,47 @@
   "BTC": {
    "label": "BTC",
    "state": "FLAT",
-   "data_day": "2026-12-29"
+   "data_day": "2026-12-30"
   },
   "ETH": {
    "label": "ETH",
    "state": "FLAT",
-   "data_day": "2026-12-29"
+   "data_day": "2026-12-30"
   },
   "SOL": {
    "label": "SOL",
    "state": "LONG",
-   "data_day": "2026-12-29"
+   "data_day": "2026-12-30"
   },
   "S&P 500": {
    "label": "S&P 500",
    "state": "FLAT",
-   "data_day": "2026-12-30"
+   "data_day": "2026-12-31"
   },
   "NASDAQ": {
    "label": "NASDAQ",
    "state": "FLAT",
-   "data_day": "2026-12-30"
+   "data_day": "2026-12-31"
   },
   "DOW JONES": {
    "label": "DOW JONES",
    "state": "LONG",
-   "data_day": "2026-12-30"
+   "data_day": "2026-12-31"
   },
   "AAPL": {
    "label": "AAPL",
    "state": "LONG",
-   "data_day": "2026-12-30"
+   "data_day": "2026-12-31"
   },
   "MSFT": {
    "label": "MSFT",
    "state": "FLAT",
-   "data_day": "2026-12-30"
+   "data_day": "2026-12-31"
   },
   "TSLA": {
    "label": "TSLA",
    "state": "LONG",
-   "data_day": "2026-12-30"
+   "data_day": "2026-12-31"
   },
   "GOLD": {
    "label": "GOLD",
@@ -99,7 +99,7 @@
   "WTI OIL": {
    "label": "WTI OIL",
    "state": "SHORT",
-   "data_day": "2026-12-29"
+   "data_day": "2026-12-30"
   },
   "NATURAL GAS": {
    "label": "NATURAL GAS",
@@ -109,17 +109,17 @@
   "DXY": {
    "label": "DXY",
    "state": "SHORT",
-   "data_day": "2026-12-30"
+   "data_day": "2026-12-31"
   },
   "EUR/USD": {
    "label": "EUR/USD",
    "state": "LONG",
-   "data_day": "2026-12-29"
+   "data_day": "2026-12-30"
   },
   "USD/PLN": {
    "label": "USD/PLN",
    "state": "SHORT",
-   "data_day": "2026-12-28"
+   "data_day": "2026-12-30"
   }
  },
  "log": [
@@ -129,8 +129,8 @@
    "signal": "SHORT",
    "entry": 81.07,
    "exit_date": "",
-   "exit": 78.709999,
-   "move_pct": 2.91,
+   "exit": 76.360001,
+   "move_pct": 5.81,
    "status": "OPEN",
    "carried": false
   },
@@ -140,8 +140,8 @@
    "signal": "SHORT",
    "entry": 106.266998,
    "exit_date": "",
-   "exit": 106.981003,
-   "move_pct": -0.67,
+   "exit": 107.446999,
+   "move_pct": -1.11,
    "status": "OPEN",
    "carried": false
   },
@@ -151,8 +151,8 @@
    "signal": "LONG",
    "entry": 49574.628906,
    "exit_date": "",
-   "exit": 49962.511719,
-   "move_pct": 0.78,
+   "exit": 49520.78125,
+   "move_pct": -0.11,
    "status": "OPEN",
    "carried": false
   },
@@ -162,8 +162,8 @@
    "signal": "SHORT",
    "entry": 4.18225,
    "exit_date": "",
-   "exit": 4.15102,
-   "move_pct": 0.75,
+   "exit": 4.19007,
+   "move_pct": -0.19,
    "status": "OPEN",
    "carried": false
   },
@@ -173,8 +173,8 @@
    "signal": "LONG",
    "entry": 54.86845,
    "exit_date": "",
-   "exit": 59.279045,
-   "move_pct": 8.04,
+   "exit": 60.365818,
+   "move_pct": 10.02,
    "status": "OPEN",
    "carried": false
   },
@@ -228,8 +228,8 @@
    "signal": "LONG",
    "entry": 1.097008,
    "exit_date": "",
-   "exit": 1.062925,
-   "move_pct": -3.11,
+   "exit": 1.059715,
+   "move_pct": -3.4,
    "status": "OPEN",
    "carried": false
   },
@@ -250,8 +250,8 @@
    "signal": "LONG",
    "entry": 384.679993,
    "exit_date": "",
-   "exit": 387.540009,
-   "move_pct": 0.74,
+   "exit": 389.98999,
+   "move_pct": 1.38,
    "status": "OPEN",
    "carried": true
   },
@@ -294,8 +294,8 @@
    "signal": "LONG",
    "entry": 354.070007,
    "exit_date": "",
-   "exit": 339.980011,
-   "move_pct": -3.98,
+   "exit": 337.329987,
+   "move_pct": -4.73,
    "status": "OPEN",
    "carried": true
   }
@@ -411,48 +411,48 @@
   "cards": {
    "BTC": {
     "label": "BTC",
-    "state": "RISING",
-    "data_day": "2026-12-30"
+    "state": "STABLE",
+    "data_day": "2026-12-31"
    },
    "ETH": {
     "label": "ETH",
-    "state": "RISING",
-    "data_day": "2026-12-30"
+    "state": "STABLE",
+    "data_day": "2026-12-31"
    },
    "SOL": {
     "label": "SOL",
-    "state": "STABLE",
-    "data_day": "2026-12-30"
+    "state": "FALLING",
+    "data_day": "2026-12-31"
    },
    "S&P 500": {
     "label": "S&P 500",
-    "state": "STABLE",
-    "data_day": "2026-12-30"
+    "state": "FALLING",
+    "data_day": "2026-12-31"
    },
    "NASDAQ": {
     "label": "NASDAQ",
     "state": "STABLE",
-    "data_day": "2026-12-30"
+    "data_day": "2026-12-31"
    },
    "DOW JONES": {
     "label": "DOW JONES",
     "state": "STABLE",
-    "data_day": "2026-12-30"
+    "data_day": "2026-12-31"
    },
    "AAPL": {
     "label": "AAPL",
     "state": "RISING",
-    "data_day": "2026-12-30"
+    "data_day": "2026-12-31"
    },
    "MSFT": {
     "label": "MSFT",
     "state": "STABLE",
-    "data_day": "2026-12-30"
+    "data_day": "2026-12-31"
    },
    "TSLA": {
     "label": "TSLA",
     "state": "RISING",
-    "data_day": "2026-12-30"
+    "data_day": "2026-12-31"
    },
    "GOLD": {
     "label": "GOLD",
@@ -462,7 +462,7 @@
    "WTI OIL": {
     "label": "WTI OIL",
     "state": "RISING",
-    "data_day": "2026-12-29"
+    "data_day": "2026-12-30"
    },
    "NATURAL GAS": {
     "label": "NATURAL GAS",
@@ -471,51 +471,51 @@
    },
    "DXY": {
     "label": "DXY",
-    "state": "RISING",
-    "data_day": "2026-12-30"
+    "state": "FALLING",
+    "data_day": "2026-12-31"
    },
    "EUR/USD": {
     "label": "EUR/USD",
-    "state": "FALLING",
-    "data_day": "2026-12-29"
+    "state": "RISING",
+    "data_day": "2026-12-30"
    },
    "USD/PLN": {
     "label": "USD/PLN",
     "state": "N/A",
-    "data_day": "2026-12-30"
+    "data_day": "2026-12-31"
    }
   },
   "summary": [
    {
     "asset": "BTC",
-    "forecasts": 21,
-    "checked": 20,
-    "confirmed": 8,
-    "latest": "RISING",
+    "forecasts": 22,
+    "checked": 21,
+    "confirmed": 9,
+    "latest": "STABLE",
     "index": "DVOL",
-    "index_checked": 20,
-    "index_confirmed": 10,
+    "index_checked": 21,
+    "index_confirmed": 11,
     "hist_formula": 58,
     "hist_index": 58
    },
    {
     "asset": "ETH",
-    "forecasts": 21,
-    "checked": 20,
-    "confirmed": 8,
-    "latest": "RISING",
+    "forecasts": 22,
+    "checked": 21,
+    "confirmed": 9,
+    "latest": "STABLE",
     "index": "DVOL",
-    "index_checked": 20,
-    "index_confirmed": 10,
+    "index_checked": 21,
+    "index_confirmed": 11,
     "hist_formula": 57,
     "hist_index": 56
    },
    {
     "asset": "SOL",
-    "forecasts": 21,
-    "checked": 20,
-    "confirmed": 8,
-    "latest": "STABLE",
+    "forecasts": 22,
+    "checked": 21,
+    "confirmed": 9,
+    "latest": "FALLING",
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
@@ -524,57 +524,57 @@
    },
    {
     "asset": "S&P 500",
-    "forecasts": 12,
-    "checked": 11,
+    "forecasts": 13,
+    "checked": 12,
     "confirmed": 8,
-    "latest": "STABLE",
+    "latest": "FALLING",
     "index": "VIX",
-    "index_checked": 11,
+    "index_checked": 12,
     "index_confirmed": 8,
     "hist_formula": 60,
     "hist_index": 56
    },
    {
     "asset": "NASDAQ",
-    "forecasts": 14,
-    "checked": 13,
+    "forecasts": 15,
+    "checked": 14,
     "confirmed": 9,
     "latest": "STABLE",
     "index": "VXN",
-    "index_checked": 12,
+    "index_checked": 13,
     "index_confirmed": 7,
     "hist_formula": 60,
     "hist_index": 57
    },
    {
     "asset": "DOW JONES",
-    "forecasts": 13,
-    "checked": 12,
+    "forecasts": 14,
+    "checked": 13,
     "confirmed": 5,
     "latest": "STABLE",
     "index": "VXD",
-    "index_checked": 12,
+    "index_checked": 13,
     "index_confirmed": 5,
     "hist_formula": 58,
     "hist_index": 56
    },
    {
     "asset": "AAPL",
-    "forecasts": 14,
-    "checked": 13,
+    "forecasts": 15,
+    "checked": 14,
     "confirmed": 7,
     "latest": "RISING",
     "index": "VXAPL",
-    "index_checked": 13,
+    "index_checked": 14,
     "index_confirmed": 6,
     "hist_formula": 54,
     "hist_index": 56
    },
    {
     "asset": "MSFT",
-    "forecasts": 14,
-    "checked": 13,
-    "confirmed": 8,
+    "forecasts": 15,
+    "checked": 14,
+    "confirmed": 9,
     "latest": "STABLE",
     "index": null,
     "index_checked": 0,
@@ -584,8 +584,8 @@
    },
    {
     "asset": "TSLA",
-    "forecasts": 14,
-    "checked": 13,
+    "forecasts": 15,
+    "checked": 14,
     "confirmed": 11,
     "latest": "RISING",
     "index": null,
@@ -608,12 +608,12 @@
    },
    {
     "asset": "WTI OIL",
-    "forecasts": 16,
-    "checked": 15,
+    "forecasts": 17,
+    "checked": 16,
     "confirmed": 9,
     "latest": "RISING",
     "index": "OVX",
-    "index_checked": 11,
+    "index_checked": 12,
     "index_confirmed": 8,
     "hist_formula": 57,
     "hist_index": 56
@@ -632,10 +632,10 @@
    },
    {
     "asset": "DXY",
-    "forecasts": 17,
-    "checked": 16,
-    "confirmed": 10,
-    "latest": "RISING",
+    "forecasts": 18,
+    "checked": 17,
+    "confirmed": 11,
+    "latest": "FALLING",
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
@@ -644,10 +644,10 @@
    },
    {
     "asset": "EUR/USD",
-    "forecasts": 14,
-    "checked": 13,
-    "confirmed": 9,
-    "latest": "FALLING",
+    "forecasts": 15,
+    "checked": 14,
+    "confirmed": 10,
+    "latest": "RISING",
     "index": null,
     "index_checked": 0,
     "index_confirmed": 0,
@@ -669,13 +669,145 @@
   ],
   "log": [
    {
+    "date": "2026-12-31",
+    "asset": "TSLA",
+    "state": "RISING",
+    "today": 26.9,
+    "forecast": 37.4,
+    "actual": null,
+    "status": "PENDING",
+    "index": null,
+    "index_forecast": null,
+    "index_status": null
+   },
+   {
+    "date": "2026-12-31",
+    "asset": "SOL",
+    "state": "FALLING",
+    "today": 89.3,
+    "forecast": 76.6,
+    "actual": null,
+    "status": "PENDING",
+    "index": null,
+    "index_forecast": null,
+    "index_status": null
+   },
+   {
+    "date": "2026-12-31",
+    "asset": "S&P 500",
+    "state": "FALLING",
+    "today": 15.2,
+    "forecast": 13.6,
+    "actual": null,
+    "status": "PENDING",
+    "index": "VIX",
+    "index_forecast": 12.2,
+    "index_status": "PENDING"
+   },
+   {
+    "date": "2026-12-31",
+    "asset": "NASDAQ",
+    "state": "STABLE",
+    "today": 17.7,
+    "forecast": 17.9,
+    "actual": null,
+    "status": "PENDING",
+    "index": "VXN",
+    "index_forecast": 19.0,
+    "index_status": "PENDING"
+   },
+   {
+    "date": "2026-12-31",
+    "asset": "MSFT",
+    "state": "STABLE",
+    "today": 22.1,
+    "forecast": 22.2,
+    "actual": null,
+    "status": "PENDING",
+    "index": null,
+    "index_forecast": null,
+    "index_status": null
+   },
+   {
+    "date": "2026-12-31",
+    "asset": "ETH",
+    "state": "STABLE",
+    "today": 69.3,
+    "forecast": 64.2,
+    "actual": null,
+    "status": "PENDING",
+    "index": "DVOL",
+    "index_forecast": 63.4,
+    "index_status": "PENDING"
+   },
+   {
+    "date": "2026-12-31",
+    "asset": "DXY",
+    "state": "FALLING",
+    "today": 7.0,
+    "forecast": 5.1,
+    "actual": null,
+    "status": "PENDING",
+    "index": null,
+    "index_forecast": null,
+    "index_status": null
+   },
+   {
+    "date": "2026-12-31",
+    "asset": "DOW JONES",
+    "state": "STABLE",
+    "today": 12.7,
+    "forecast": 11.6,
+    "actual": null,
+    "status": "PENDING",
+    "index": null,
+    "index_forecast": null,
+    "index_status": null
+   },
+   {
+    "date": "2026-12-31",
+    "asset": "BTC",
+    "state": "STABLE",
+    "today": 66.8,
+    "forecast": 61.5,
+    "actual": null,
+    "status": "PENDING",
+    "index": "DVOL",
+    "index_forecast": 54.5,
+    "index_status": "PENDING"
+   },
+   {
+    "date": "2026-12-31",
+    "asset": "AAPL",
+    "state": "RISING",
+    "today": 15.2,
+    "forecast": 18.6,
+    "actual": null,
+    "status": "PENDING",
+    "index": null,
+    "index_forecast": null,
+    "index_status": null
+   },
+   {
+    "date": "2026-12-30",
+    "asset": "WTI OIL",
+    "state": "RISING",
+    "today": 23.6,
+    "forecast": 29.9,
+    "actual": null,
+    "status": "PENDING",
+    "index": "OVX",
+    "index_forecast": 37.8,
+    "index_status": "PENDING"
+   },
+   {
     "date": "2026-12-30",
     "asset": "TSLA",
     "state": "RISING",
     "today": 28.3,
     "forecast": 39.0,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 26.9,
+    "status": "NOT CONFIRMED",
     "index": null,
     "index_forecast": null,
     "index_status": null
@@ -686,8 +818,8 @@
     "state": "STABLE",
     "today": 54.9,
     "forecast": 60.4,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 89.3,
+    "status": "CONFIRMED",
     "index": null,
     "index_forecast": null,
     "index_status": null
@@ -698,11 +830,11 @@
     "state": "STABLE",
     "today": 12.7,
     "forecast": 12.2,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 15.2,
+    "status": "NOT CONFIRMED",
     "index": "VIX",
     "index_forecast": 11.4,
-    "index_status": "PENDING"
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-30",
@@ -710,11 +842,11 @@
     "state": "STABLE",
     "today": 17.3,
     "forecast": 19.0,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 17.7,
+    "status": "NOT CONFIRMED",
     "index": "VXN",
     "index_forecast": 18.4,
-    "index_status": "PENDING"
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-30",
@@ -722,6 +854,18 @@
     "state": "STABLE",
     "today": 23.0,
     "forecast": 21.4,
+    "actual": 22.1,
+    "status": "CONFIRMED",
+    "index": null,
+    "index_forecast": null,
+    "index_status": null
+   },
+   {
+    "date": "2026-12-30",
+    "asset": "EUR/USD",
+    "state": "RISING",
+    "today": 7.7,
+    "forecast": 9.0,
     "actual": null,
     "status": "PENDING",
     "index": null,
@@ -734,11 +878,11 @@
     "state": "RISING",
     "today": 47.9,
     "forecast": 57.3,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 69.3,
+    "status": "CONFIRMED",
     "index": "DVOL",
     "index_forecast": 63.3,
-    "index_status": "PENDING"
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-30",
@@ -746,8 +890,8 @@
     "state": "RISING",
     "today": 2.8,
     "forecast": 4.5,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 7.0,
+    "status": "CONFIRMED",
     "index": null,
     "index_forecast": null,
     "index_status": null
@@ -758,11 +902,11 @@
     "state": "STABLE",
     "today": 10.6,
     "forecast": 10.4,
-    "actual": null,
-    "status": "PENDING",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "actual": 12.7,
+    "status": "NOT CONFIRMED",
+    "index": "VXD",
+    "index_forecast": 9.7,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-30",
@@ -770,11 +914,11 @@
     "state": "RISING",
     "today": 41.2,
     "forecast": 51.8,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 66.8,
+    "status": "CONFIRMED",
     "index": "DVOL",
     "index_forecast": 55.0,
-    "index_status": "PENDING"
+    "index_status": "CONFIRMED"
    },
    {
     "date": "2026-12-30",
@@ -782,11 +926,11 @@
     "state": "RISING",
     "today": 15.7,
     "forecast": 18.7,
-    "actual": null,
-    "status": "PENDING",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
+    "actual": 15.2,
+    "status": "NOT CONFIRMED",
+    "index": "VXAPL",
+    "index_forecast": 22.4,
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-29",
@@ -794,11 +938,11 @@
     "state": "RISING",
     "today": 26.2,
     "forecast": 29.5,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 23.6,
+    "status": "NOT CONFIRMED",
     "index": "OVX",
     "index_forecast": 36.3,
-    "index_status": "PENDING"
+    "index_status": "NOT CONFIRMED"
    },
    {
     "date": "2026-12-29",
@@ -890,8 +1034,8 @@
     "state": "FALLING",
     "today": 8.4,
     "forecast": 7.3,
-    "actual": null,
-    "status": "PENDING",
+    "actual": 7.7,
+    "status": "CONFIRMED",
     "index": null,
     "index_forecast": null,
     "index_status": null
@@ -2167,177 +2311,9 @@
     "index": "VXAPL",
     "index_forecast": 19.7,
     "index_status": "CONFIRMED"
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "WTI OIL",
-    "state": "STABLE",
-    "today": 39.1,
-    "forecast": 35.9,
-    "actual": 28.4,
-    "status": "CONFIRMED",
-    "index": "OVX",
-    "index_forecast": 38.3,
-    "index_status": "CONFIRMED"
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "TSLA",
-    "state": "STABLE",
-    "today": 50.1,
-    "forecast": 46.4,
-    "actual": 32.6,
-    "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "SOL",
-    "state": "RISING",
-    "today": 61.0,
-    "forecast": 71.3,
-    "actual": 72.7,
-    "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "S&P 500",
-    "state": "FALLING",
-    "today": 21.6,
-    "forecast": 16.0,
-    "actual": 15.9,
-    "status": "CONFIRMED",
-    "index": "VIX",
-    "index_forecast": 14.7,
-    "index_status": "CONFIRMED"
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "NATURAL GAS",
-    "state": "FALLING",
-    "today": 124.9,
-    "forecast": 47.0,
-    "actual": 37.4,
-    "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "NASDAQ",
-    "state": "FALLING",
-    "today": 32.3,
-    "forecast": 20.9,
-    "actual": 18.2,
-    "status": "CONFIRMED",
-    "index": "VXN",
-    "index_forecast": 23.2,
-    "index_status": "CONFIRMED"
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "MSFT",
-    "state": "FALLING",
-    "today": 39.6,
-    "forecast": 34.3,
-    "actual": 33.0,
-    "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "GOLD",
-    "state": "RISING",
-    "today": 18.2,
-    "forecast": 25.0,
-    "actual": 18.0,
-    "status": "NOT CONFIRMED",
-    "index": "GVZ",
-    "index_forecast": 24.0,
-    "index_status": "NOT CONFIRMED"
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "EUR/USD",
-    "state": "FALLING",
-    "today": 12.1,
-    "forecast": 10.3,
-    "actual": 9.3,
-    "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "ETH",
-    "state": "STABLE",
-    "today": 70.0,
-    "forecast": 74.7,
-    "actual": 92.0,
-    "status": "CONFIRMED",
-    "index": "DVOL",
-    "index_forecast": 69.6,
-    "index_status": "NOT CONFIRMED"
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "DXY",
-    "state": "RISING",
-    "today": 3.4,
-    "forecast": 5.2,
-    "actual": 6.0,
-    "status": "CONFIRMED",
-    "index": null,
-    "index_forecast": null,
-    "index_status": null
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "DOW JONES",
-    "state": "FALLING",
-    "today": 15.8,
-    "forecast": 13.5,
-    "actual": 18.0,
-    "status": "NOT CONFIRMED",
-    "index": "VXD",
-    "index_forecast": 11.9,
-    "index_status": "NOT CONFIRMED"
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "BTC",
-    "state": "RISING",
-    "today": 61.7,
-    "forecast": 72.2,
-    "actual": 61.8,
-    "status": "NOT CONFIRMED",
-    "index": "DVOL",
-    "index_forecast": 61.7,
-    "index_status": "CONFIRMED"
-   },
-   {
-    "date": "2026-12-17",
-    "asset": "AAPL",
-    "state": "RISING",
-    "today": 15.1,
-    "forecast": 21.4,
-    "actual": 40.7,
-    "status": "CONFIRMED",
-    "index": "VXAPL",
-    "index_forecast": 22.2,
-    "index_status": "CONFIRMED"
    }
   ],
-  "data_as_of": "2026-12-30",
+  "data_as_of": "2026-12-31",
   "band_pct": 10
  }
 }
